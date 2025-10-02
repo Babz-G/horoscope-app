@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zodiac Horoscope</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="form-container">
+      <form class="form">
+        <h1>Zodiac Sign Form</h1>
+        <div>
+          <label for="zodiac-sign">Choose your zodiac sign:</label>
+          <select
+            id="zodiac-sign"
+            name="sign"
+            required
+            aria-label="Select your zodiac sign"
+          >
+            <option value="">Select your sign</option>
+            <option value="Aries">Aries</option>
+            <option value="Taurus">Taurus</option>
+            <option value="Gemini">Gemini</option>
+            <option value="Cancer">Cancer</option>
+            <option value="Leo">Leo</option>
+            <option value="Virgo">Virgo</option>
+            <option value="Libra">Libra</option>
+            <option value="Scorpio">Scorpio</option>
+            <option value="Sagittarius">Sagittarius</option>
+            <option value="Capricorn">Capricorn</option>
+            <option value="Aquarius">Aquarius</option>
+            <option value="Pisces">Pisces</option>
+          </select>
+        </div>
+        <button type="submit" aria-label="Submit zodiac sign">Submit</button>
+      </form>
+    </div>
+
+    <section class="result">
+      <img id="sign-image" src="" alt="" />
+      <p id="astroSign"></p>
+      <p id="date-range"></p>
+      <p id="horoscope"></p>
+    </section>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
