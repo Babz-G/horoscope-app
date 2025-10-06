@@ -8,12 +8,15 @@ html {
   box-sizing: inherit;
 }
 
+@import url("https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100..900;1,100..900&display=swap");
+
 :root {
   --white: #ffffff;
   --ltBlue: #8fb2d3;
   --blue: #517aa1;
   --gray: #f9f9f9;
   --black: #000000;
+  --font: "Overpass", sans-serif;
 }
 body {
   font-family: var(--font);
@@ -29,11 +32,6 @@ h1 {
   color: var(--black);
 }
 
-/* label {
-  font-weight: bold;
-  display: block;
-  font-family: "Oswald";
-} */
 form {
   max-width: 500px;
   margin: 2em auto;
@@ -77,15 +75,30 @@ button:focus {
   outline: 2px solid #000;
   outline-offset: 2px;
 }
-
 .result {
-  text-align: center;
+  text-align: left;
+  /* display: none; */
 }
-#mood-image {
+/* .result.show {
+  display: block;
+} */
+#sign-image {
   width: 100px;
   margin-top: 2rem;
-  align-items: center;
-  text-align: center;
   display: block;
-  margin: auto;
+  margin-left: 0;
+  margin-right: auto;
+  margin-bottom: 1rem;
+}
+.result-container {
+  max-width: 500px;
+  margin: 2em auto;
+  background: var(--white);
+  padding: 1.5em;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  display: none;
+}
+.result-container.show {
+  display: block;
 }

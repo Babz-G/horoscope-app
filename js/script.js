@@ -115,62 +115,39 @@ const horoscopeData = {
     ],
   },
 };
-// const signImage = document.getElementById("sign-image");
-// const astroSign = document.getElementById("sign");
-// const dateRange = document.getElementById("date-range");
-// const horoscope = document.getElementById("horoscope");
 
-// let output = "";
-// let imgAlt = "";
-// let imgSrc = "";
-
-// let form = document.querySelector("form");
-// form.addEventListener("submit", onFormSubmit);
-
-// function onFormSubmit(event) {
-//   event.preventDefault();
-//   const data = new FormData(event.target);
-//   const dataObject = Object.fromEntries(data.entries());
-//   console.log(dataObject);
-
-//   const sign = dataObject.sign;
-//   const note = dataObject.note;
-
+// Get DOM elements
 const signImage = document.getElementById("sign-image");
 const astroSign = document.getElementById("astroSign");
 const dateRange = document.getElementById("date-range");
 const horoscope = document.getElementById("horoscope");
+// const resultSection = document.querySelector(".result");
+const resultContainer = document.querySelector(".result-container");
 const resultSection = document.querySelector(".result");
-const submitBtn = document.getElementById("submit-btn");
 
-// Function 1: Handle button click (get user's zodiac sign)
-function handleSubmit() {
-  // Get the selected sign from the dropdown
+const form = document.querySelector("form");
+
+function onFormSubmit(event) {
+  event.preventDefault();
+
   const selectedSign = document.getElementById("zodiac-sign").value;
 
-  // Make sure user selected something
   if (selectedSign === "") {
     alert("Please select a zodiac sign!");
     return;
   }
 
-  // Call Function 2 to display the horoscope
   displayHoroscope(selectedSign);
 }
 
-// Function 2: Display horoscope based on selected sign
 function displayHoroscope(userSign) {
-  // Loop through the astroSigns array
   for (let i = 0; i < horoscopeData.horoscopes.astroSigns.length; i++) {
     const signData = horoscopeData.horoscopes.astroSigns[i];
 
-    // Check if this sign matches the user's selection
     if (signData.sign === userSign) {
-      // Update the image
       signImage.src = signData.icon;
       signImage.alt = signData.sign + " icon";
 
-      // Update the text (static text + dynamic data)
       astroSign.textContent = "Your sign is " + signData.sign + ".";
       dateRange.textContent =
         "The date range for " +
@@ -181,11 +158,9 @@ function displayHoroscope(userSign) {
       horoscope.textContent =
         "Your horoscope today is " + signData.dailyHoroscope;
 
-      // Show the result section
-      resultSection.classList.add("show");
-
-      // Break out of the loop since we found the match
-      break;
+      resultContainer.classList.add("show");
     }
   }
 }
+
+form.addEventListener("submit", onFormSubmit);
